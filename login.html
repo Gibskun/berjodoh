@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#722F37">
+  <title>Masuk & Daftar â€” Berjodoh</title>
+  <link rel="shortcut icon" href="assets/images/logo/logo-baru.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/login.css">
+  <link rel="stylesheet" href="assets/css/asa-notify.css">
+</head>
+<body class="asa-notify-theme-login">
+
+<div class="auth-wrapper">
+
+  <!-- STEP CONTAINER -->
+  <div class="card" id="step-container">
+
+    <!-- STEP 1 (wizard daftar â€” hanya setelah klik Daftar) -->
+    <div class="step">
+      <h2>Agama kamu?</h2>
+      <p>ASA menghargai nilai yang kamu pegang</p>
+
+      <select id="agama">
+        <option value="">Pilih agama</option>
+        <option>Islam</option>
+        <option>Kristen</option>
+        <option>Katolik</option>
+        <option>Hindu</option>
+        <option>Buddha</option>
+        <option>Konghucu</option>
+      </select>
+
+      <button type="button" onclick="nextStep()">Lanjut</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <h2>Kamu tertarik dengan?</h2>
+      <p>Untuk pengalaman yang lebih relevan</p>
+
+      <div class="options">
+        <button type="button" onclick="selectOption(this,'Pria')">Pria</button>
+        <button type="button" onclick="selectOption(this,'Wanita')">Wanita</button>
+      </div>
+
+      <button type="button" onclick="nextStep()">Lanjut</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <h2>Pekerjaan kamu?</h2>
+      <p>Membantu ASA memahami fase hidupmu</p>
+
+      <input type="text" id="pekerjaan" placeholder="Contoh: Mahasiswa, Karyawan">
+
+      <button type="button" onclick="nextStep()">Lanjut</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step">
+      <h2>Apa tujuan kamu di ASA?</h2>
+
+      <select id="tujuan">
+        <option value="">Pilih tujuan</option>
+        <option>Mencari pasangan serius</option>
+        <option>Menjalin perkenalan sehat</option>
+        <option>Mencari teman sefrekuensi</option>
+      </select>
+
+      <button type="button" onclick="nextStep()">Lanjut</button>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="step">
+      <h2>Buat Akun ASA</h2>
+
+      <input type="text" id="regName" placeholder="Nama lengkap" autocomplete="name">
+      <input type="email" id="regEmail" placeholder="Email" autocomplete="email">
+      <input type="password" id="regPassword" placeholder="Password" autocomplete="new-password">
+
+      <button type="button" class="primary" id="btnRegister">Daftar</button>
+
+      <p class="switch">
+        Sudah punya akun?
+        <span onclick="showLogin()">Masuk</span>
+      </p>
+    </div>
+
+    <!-- LOGIN (tampilan default) -->
+    <div class="step active" id="login-step">
+      <h2>Masuk ke ASA</h2>
+
+      <input type="email" id="loginEmail" placeholder="Email" autocomplete="email">
+      <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
+
+      <div class="auth-forgot-row">
+        <span class="auth-forgot-link" id="linkForgotPassword" role="button" tabindex="0">Lupa password?</span>
+      </div>
+
+      <button type="button" class="primary" id="btnLogin">Masuk</button>
+
+      <p class="switch">
+        Belum punya akun?
+        <span onclick="restart()">Daftar</span>
+      </p>
+    </div>
+
+    <!-- LUPA PASSWORD: email -->
+    <div class="step" id="forgot-step-email">
+      <h2>Lupa password</h2>
+      <p>Kami akan mengirim kode OTP ke email akun Anda (berlaku 1 menit).</p>
+
+      <input type="email" id="forgotEmail" placeholder="Email" autocomplete="email">
+
+      <button type="button" class="primary" id="btnForgotSend">Kirim OTP</button>
+
+      <p class="switch">
+        <span onclick="showLogin()">Kembali ke Masuk</span>
+      </p>
+    </div>
+
+    <!-- LUPA PASSWORD: OTP -->
+    <div class="step" id="forgot-step-otp">
+      <h2>Masukkan OTP</h2>
+      <p id="forgotOtpHint">Periksa kotak masuk email Anda.</p>
+
+      <input type="text" id="forgotOtpInput" inputmode="numeric" maxlength="8" placeholder="6 digit OTP" autocomplete="one-time-code">
+
+      <p class="auth-otp-meta"><span id="forgotOtpTimer">â€”</span></p>
+
+      <button type="button" class="primary" id="btnForgotVerify">Verifikasi</button>
+      <button type="button" class="secondary-outline" id="btnForgotResend" disabled>Kirim ulang OTP</button>
+
+      <p class="switch">
+        <span onclick="showForgotEmail()">Ganti email</span>
+      </p>
+    </div>
+
+    <!-- LUPA PASSWORD: password baru -->
+    <div class="step" id="forgot-step-password">
+      <h2>Password baru</h2>
+      <p>Minimal 8 karakter.</p>
+
+      <input type="password" id="forgotNewPassword" placeholder="Password baru" autocomplete="new-password">
+
+      <button type="button" class="primary" id="btnForgotSavePassword">Simpan password</button>
+
+      <p class="switch">
+        <span onclick="showLogin()">Kembali ke Masuk</span>
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/js/api.js"></script>
+    <script src="assets/js/cms-runtime.js"></script>
+<script src="assets/js/asa-notify.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>
+
+

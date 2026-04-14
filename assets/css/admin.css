@@ -1,0 +1,286 @@
+/**
+ * Panel admin — daftar user (palet Berjodoh: --bs-primary #722F37)
+ */
+.asa-admin-main {
+  padding: 2.5rem 0 4rem;
+  background: linear-gradient(180deg, rgba(114, 47, 55, 0.06) 0%, transparent 28%);
+}
+
+.asa-admin-main > .container > .h3 {
+  font-weight: 700;
+  color: var(--bs-heading-color);
+  letter-spacing: -0.02em;
+}
+
+.asa-admin-main > .container > p.text-muted {
+  color: rgba(73, 75, 91, 0.82) !important;
+  max-width: 42rem;
+}
+
+.asa-admin-card {
+  border-radius: 16px;
+  border: 1px solid rgba(114, 47, 55, 0.12) !important;
+  box-shadow:
+    0 4px 24px rgba(18, 40, 83, 0.06),
+    0 1px 0 rgba(114, 47, 55, 0.06) inset;
+  overflow: hidden;
+  background: var(--bs-body-bg);
+}
+
+.asa-admin-table-responsive {
+  margin: 0;
+}
+
+.asa-admin-table {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  --asa-admin-row-border: rgba(18, 40, 83, 0.07);
+}
+
+.asa-admin-table thead th {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(73, 75, 91, 0.75);
+  background: linear-gradient(180deg, rgba(114, 47, 55, 0.09) 0%, rgba(114, 47, 55, 0.04) 100%);
+  border-bottom: 2px solid rgba(114, 47, 55, 0.14) !important;
+  padding: 1rem 1.1rem;
+  vertical-align: middle;
+}
+
+.asa-admin-table tbody td {
+  vertical-align: middle;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--asa-admin-row-border);
+  color: var(--bs-body-color);
+}
+
+.asa-admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.asa-admin-table tbody tr:hover {
+  background-color: rgba(114, 47, 55, 0.045);
+}
+
+.asa-admin-cell-id {
+  font-weight: 600;
+  color: rgba(73, 75, 91, 0.55);
+  width: 3rem;
+}
+
+.asa-admin-name {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+  line-height: 1.35;
+}
+
+.asa-admin-email {
+  display: inline-block;
+  font-size: 0.8125rem;
+  color: rgba(73, 75, 91, 0.62);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+.asa-admin-cell-mono {
+  font-weight: 500;
+  color: rgba(22, 24, 27, 0.88);
+}
+
+/* Langganan — pill selaras primary, bukan hijau Bootstrap */
+.asa-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38em 0.75em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.asa-admin-badge--aktif {
+  color: #fff;
+  background: linear-gradient(155deg, var(--bs-primary) 0%, #5a262e 100%);
+  box-shadow: 0 2px 10px rgba(114, 47, 55, 0.22);
+}
+
+.asa-admin-badge--tidak {
+  color: rgba(73, 75, 91, 0.78);
+  background: rgba(73, 75, 91, 0.07);
+  border: 1px solid rgba(73, 75, 91, 0.12);
+}
+
+/* Toggle Jelajahi — warna primary */
+.asa-admin-card .form-check.form-switch {
+  min-height: 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.asa-admin-card .form-check-input {
+  width: 2.5rem;
+  height: 1.3rem;
+  margin: 0;
+  cursor: pointer;
+  border-color: rgba(114, 47, 55, 0.35);
+  background-color: rgba(73, 75, 91, 0.06);
+}
+
+.asa-admin-card .form-check-input:checked {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.asa-admin-card .form-check-input:focus {
+  border-color: rgba(114, 47, 55, 0.45);
+  box-shadow: 0 0 0 0.2rem rgba(114, 47, 55, 0.2);
+}
+
+.asa-admin-card .form-check-input:checked:focus {
+  box-shadow: 0 0 0 0.2rem rgba(114, 47, 55, 0.28);
+}
+
+.asa-admin-card .form-check-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Dropdown peran */
+.asa-admin-select-role {
+  min-width: 7.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 10px;
+  border: 1px solid rgba(114, 47, 55, 0.22);
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  color: var(--bs-heading-color);
+  background-color: #fff;
+}
+
+.asa-admin-select-role:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(114, 47, 55, 0.12);
+}
+
+.asa-admin-msg {
+  min-height: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.asa-admin-msg.text-success {
+  color: #2d6a4f !important;
+}
+
+/* Form WhatsApp di panel admin */
+.asa-admin-wa-card__body {
+  padding: 1.35rem 1.5rem;
+}
+
+.asa-admin-wa-form .form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: rgba(22, 24, 27, 0.9);
+}
+
+.asa-admin-wa-form .form-control {
+  border-radius: 10px;
+  border-color: rgba(114, 47, 55, 0.2);
+}
+
+.asa-admin-wa-form .form-control:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(114, 47, 55, 0.12);
+}
+
+.asa-admin-cms-toolbar {
+  padding: 0.35rem 0;
+}
+
+.asa-admin-cms-components {
+  background: rgba(114, 47, 55, 0.04);
+  border: 1px dashed rgba(114, 47, 55, 0.22) !important;
+  border-radius: 14px;
+}
+
+.asa-admin-cms-components .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.asa-admin-cms-table-wrap {
+  border: 1px solid rgba(114, 47, 55, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.asa-admin-cms-table {
+  margin-bottom: 0;
+  font-size: 0.82rem;
+}
+
+.asa-admin-cms-table thead th {
+  background: rgba(114, 47, 55, 0.06);
+  color: rgba(73, 75, 91, 0.86);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.asa-admin-cms-table tbody td {
+  vertical-align: top;
+}
+
+.asa-admin-cms-table .form-control,
+.asa-admin-cms-table textarea {
+  border-radius: 10px;
+  border-color: rgba(114, 47, 55, 0.18);
+}
+
+.asa-admin-cms-table .form-control:focus,
+.asa-admin-cms-table textarea:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(114, 47, 55, 0.12);
+}
+
+.asa-admin-cms-table .asa-cms-value {
+  min-width: 22rem;
+}
+
+.asa-admin-cms-table .asa-cms-order {
+  width: 5rem;
+}
+
+.asa-admin-cms-table .form-check-input {
+  margin-top: 0.35rem;
+}
+
+.asa-admin-cms-json {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.86rem;
+  min-height: 18rem;
+}
+
+/* Navbar admin: jangan override .nav-link — pakai perilaku sama seperti halaman lain (kandidat.css). */
+body.asa-page-admin .fbs__net-navbar {
+  position: relative !important;
+}
+
+@media (max-width: 767.98px) {
+  .asa-admin-table thead th,
+  .asa-admin-table tbody td {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    font-size: 0.875rem;
+  }
+}

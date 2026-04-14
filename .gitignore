@@ -1,0 +1,9 @@
+# Dependencies
+api/vendor/
+
+# Local configuration files
+api/config.php
+api/mail.config.php
+
+# Keep SQL files under version control
+!database/**/*.sql
